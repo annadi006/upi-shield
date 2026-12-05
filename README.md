@@ -153,8 +153,9 @@ The platform tracks:
 
 
 
-Power BI is used to visualize fraud metrics and notification monitoring information.
+The Power BI dashboard provides real-time visibility into fraud detection and notification monitoring.
 
+![UPI Shield Power BI Dashboard](images/dashboard.png)
 
 
 \## Project Status
