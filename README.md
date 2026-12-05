@@ -63,49 +63,22 @@ The platform uses event-driven data processing to identify suspicious transactio
 \## Architecture
 
 
+## Architecture
 
-```text
+The UPI Shield platform follows an event-driven data engineering architecture.
 
-UPI Transaction Generator
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;    Apache Kafka
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;PySpark Fraud Detection
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;     PostgreSQL
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;   Fraud Alerts
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20; Airflow Monitoring
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;     Power BI
-
+```mermaid
+flowchart TD
+    A[UPI Transaction Generator] --> B[Apache Kafka]
+    B --> C[PySpark Structured Streaming]
+    C --> D[Fraud Detection Engine]
+    D --> E[(PostgreSQL)]
+    D --> F[Dead Letter Queue]
+    E --> G[Apache Airflow]
+    G --> H[Fraud and Notification Monitoring]
+    E --> I[Power BI Dashboard]
+    H --> I
 ```
-
 
 
 Invalid transactions are routed to a Dead Letter Queue (DLQ) for investigation and replay.
